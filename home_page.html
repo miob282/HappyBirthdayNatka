@@ -66,7 +66,6 @@
         .main-image {
             display: block;
             width: 100%;
-            max-width: 100%;
             height: auto;
             object-fit: contain;
             border-radius: 12px;
@@ -131,8 +130,7 @@
             display: inline-block;
             background: #8B5CF6;
             color: white;
-            border: none;
-            cursor: pointer;
+            text-decoration: none;
             padding: 16px 38px;
             border-radius: 8px;
             font-size: 15px;
@@ -146,17 +144,6 @@
             background: #A78BFA;
             transform: translateY(-3px);
             box-shadow: 0 8px 25px rgba(139, 92, 246, 0.5);
-        }
-
-        .message {
-            display: none;
-            margin-top: 20px;
-            padding: 15px;
-            background: #252D4B;
-            border: 1px solid #8B5CF6;
-            border-radius: 8px;
-            color: #C4B5FD;
-            line-height: 1.6;
         }
 
         footer {
@@ -214,8 +201,7 @@
 
         <div class="image-error" id="image-error">
             ⚠️ Nie udało się załadować obrazu.
-            <br>
-            Sprawdź, czy plik AKTA N42.png został prawidłowo przesłany na GitHub.
+            Sprawdź nazwę pliku AKTA N42.png.
         </div>
 
         <h2>Witaj, Agencie.</h2>
@@ -243,15 +229,9 @@
             Gotowa podjąć wyzwanie?
         </p>
 
-        <button class="start-button" onclick="showMessage()">
+        <a href="./instrukcje.html" class="start-button">
             ZACZYNAMY →
-        </button>
-
-        <div class="message" id="message">
-            🔒 KOLEJNY ETAP MISJI JEST JESZCZE W PRZYGOTOWANIU.
-            <br>
-            Wróć wkrótce, Agencie!
-        </div>
+        </a>
 
         <footer>
             <span>AKTA N42 · DOKUMENT TAJNY</span>
@@ -259,12 +239,6 @@
         </footer>
 
     </main>
-
-    <script>
-        function showMessage() {
-            document.getElementById("message").style.display = "block";
-        }
-    </script>
 
 </body>
 </html>
