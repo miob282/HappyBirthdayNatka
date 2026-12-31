@@ -4,63 +4,62 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>AKTA N42</title>
+    <meta name="theme-color" content="#151B32">
+    <title>AKTA N42 | Tajna misja</title>
 
     <style>
         * {
             box-sizing: border-box;
+            margin: 0;
+            padding: 0;
         }
 
         body {
-            margin: 0;
             min-height: 100vh;
-            font-family: Arial, sans-serif;
             background: #151B32;
-            color: white;
+            color: #F5F3FF;
+            font-family: Arial, Helvetica, sans-serif;
             display: flex;
             justify-content: center;
             align-items: center;
-            padding: 25px;
+            padding: 25px 15px;
         }
 
         .container {
             width: 100%;
-            max-width: 650px;
+            max-width: 850px;
             text-align: center;
-        }
-
-        .top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 30px;
+            background: #1D2540;
+            border: 1px solid rgba(196, 181, 253, 0.25);
+            border-radius: 20px;
+            padding: 35px 30px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.4);
         }
 
         .badge {
-            background: #34265B;
+            display: inline-block;
             color: #C4B5FD;
-            padding: 8px 14px;
-            border-radius: 20px;
+            border: 1px solid #8B5CF6;
+            border-radius: 30px;
+            padding: 8px 18px;
             font-size: 12px;
-            letter-spacing: 1px;
-        }
-
-        .lock {
-            font-size: 25px;
-            color: #C4B5FD;
+            font-weight: bold;
+            letter-spacing: 3px;
+            margin-bottom: 20px;
         }
 
         h1 {
-            font-size: 46px;
+            font-size: clamp(38px, 8vw, 65px);
             letter-spacing: 5px;
+            color: #FFFFFF;
             margin-bottom: 10px;
+            text-shadow: 0 0 25px rgba(139, 92, 246, 0.5);
         }
 
         .subtitle {
             color: #C4B5FD;
-            letter-spacing: 2px;
-            font-size: 12px;
+            font-size: 13px;
+            letter-spacing: 3px;
             margin-bottom: 30px;
         }
 
@@ -72,87 +71,102 @@
             object-fit: contain;
             object-position: center;
             border-radius: 12px;
-            margin: 0 auto 25px auto;
+            margin: 0 auto 30px auto;
             box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
         }
 
         h2 {
-            font-size: 25px;
-            margin-bottom: 12px;
+            color: #C4B5FD;
+            font-size: 27px;
+            margin-bottom: 15px;
         }
 
         .description {
-            color: #D1D5DB;
-            line-height: 1.7;
+            color: #D1D5E8;
             font-size: 16px;
-            margin-bottom: 25px;
+            line-height: 1.8;
+            max-width: 650px;
+            margin: 0 auto 25px auto;
         }
 
-        .warning {
+        .confidential {
             background: #252D4B;
-            border-radius: 12px;
+            border-left: 4px solid #8B5CF6;
+            border-radius: 8px;
             padding: 20px;
-            margin-bottom: 25px;
+            margin: 25px 0;
+            text-align: left;
         }
 
-        .warning-title {
+        .confidential h3 {
             color: #C4B5FD;
-            font-weight: bold;
+            font-size: 15px;
+            letter-spacing: 1px;
             margin-bottom: 10px;
         }
 
-        .warning p {
-            color: #D1D5DB;
+        .confidential p {
+            color: #D1D5E8;
+            line-height: 1.7;
             font-size: 14px;
+        }
+
+        .question {
+            color: #FFFFFF;
+            font-size: 17px;
+            margin: 25px 0;
             line-height: 1.6;
-            margin: 0;
         }
 
         .start-button {
-            display: block;
+            display: inline-block;
             background: #8B5CF6;
             color: white;
             text-decoration: none;
-            padding: 17px;
-            border-radius: 10px;
-            font-size: 17px;
+            padding: 16px 38px;
+            border-radius: 8px;
+            font-size: 15px;
             font-weight: bold;
-            letter-spacing: 1px;
+            letter-spacing: 2px;
             transition: 0.3s;
+            box-shadow: 0 5px 20px rgba(139, 92, 246, 0.3);
         }
 
         .start-button:hover {
             background: #A78BFA;
-            transform: translateY(-2px);
-            box-shadow: 0 5px 20px rgba(139, 92, 246, 0.3);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(139, 92, 246, 0.5);
         }
 
         footer {
-            border-top: 1px solid #39415E;
-            margin-top: 30px;
-            padding-top: 18px;
+            margin-top: 35px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(196, 181, 253, 0.2);
             display: flex;
             justify-content: space-between;
-            color: #9CA3AF;
+            gap: 10px;
+            color: #858BA8;
             font-size: 11px;
             letter-spacing: 1px;
         }
 
-        footer span:last-child {
-            color: #C4B5FD;
-        }
-
-        @media (max-width: 480px) {
-            body {
-                padding: 18px;
+        @media (max-width: 600px) {
+            .container {
+                padding: 25px 18px;
             }
 
-            h1 {
-                font-size: 36px;
+            .subtitle {
+                font-size: 10px;
+                letter-spacing: 2px;
             }
 
             .description {
-                font-size: 15px;
+                font-size: 14px;
+            }
+
+            footer {
+                flex-direction: column;
+                align-items: center;
             }
         }
     </style>
@@ -160,21 +174,18 @@
 
 <body>
 
-    <div class="container">
+    <main class="container">
 
-        <div class="top">
-            <span class="badge">TAJNA MISJA</span>
-            <span class="lock">🔒</span>
-        </div>
+        <div class="badge">TAJNA MISJA</div>
 
         <h1>AKTA N42</h1>
 
-        <div class="subtitle">
+        <p class="subtitle">
             DOSTĘP DO AKT: OGRANICZONY
-        </div>
+        </p>
 
         <img
-            src="akta-n42.png"
+            src="./akta-n42.png"
             alt="Tajemnicze akta N42"
             class="main-image"
         >
@@ -182,35 +193,40 @@
         <h2>Witaj, Agencie.</h2>
 
         <p class="description">
-            Przed Tobą tajemnicza misja.
-            Czeka na Ciebie seria zagadek,
-            których rozwiązanie pozwoli odkryć
-            sekret ukryty w aktach N42.
+            Przed Tobą tajemnicza misja. Otrzymałaś dostęp do
+            ściśle tajnych akt oznaczonych numerem N42.
+            Twoim zadaniem jest rozwiązać przygotowane zagadki,
+            odkryć ukryte wskazówki i dotrzeć do prawdy.
         </p>
 
-        <div class="warning">
+        <section class="confidential">
 
-            <div class="warning-title">
-                🛡️ POUFNE INFORMACJE
-            </div>
+            <h3>🛡️ POUFNE INFORMACJE</h3>
 
             <p>
-                Tylko osoba upoważniona może przejść dalej.
-                Gotowa podjąć wyzwanie?
+                Dokument przeznaczony jest wyłącznie dla osoby
+                upoważnionej. Wszystkie informacje zawarte w aktach
+                są ściśle tajne. Nie udostępniaj ich osobom trzecim.
             </p>
 
-        </div>
+        </section>
 
-        <a href="zagadka1.html" class="start-button">
+        <p class="question">
+            Tylko osoba upoważniona może przejść dalej.
+            <br>
+            Gotowa podjąć wyzwanie?
+        </p>
+
+        <a href="./zagadka1.html" class="start-button">
             ZACZYNAMY →
         </a>
 
         <footer>
             <span>AKTA N42 · DOKUMENT TAJNY</span>
-            <span>ETAP X</span>
+            <span>ETAP 1</span>
         </footer>
 
-    </div>
+    </main>
 
 </body>
 </html>
