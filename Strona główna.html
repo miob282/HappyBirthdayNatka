@@ -1,0 +1,204 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AKTA N42</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            background: #151B32;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 650px;
+            text-align: center;
+        }
+
+        .top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .badge {
+            background: #34265B;
+            color: #C4B5FD;
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        .lock {
+            font-size: 25px;
+            color: #C4B5FD;
+        }
+
+        h1 {
+            font-size: 46px;
+            letter-spacing: 5px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #C4B5FD;
+            letter-spacing: 2px;
+            font-size: 12px;
+            margin-bottom: 30px;
+        }
+
+        .main-image {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        h2 {
+            font-size: 25px;
+            margin-bottom: 12px;
+        }
+
+        .description {
+            color: #D1D5DB;
+            line-height: 1.7;
+            font-size: 16px;
+            margin-bottom: 25px;
+        }
+
+        .warning {
+            background: #252D4B;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+
+        .warning-title {
+            color: #C4B5FD;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .warning p {
+            color: #D1D5DB;
+            font-size: 14px;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .start-button {
+            display: block;
+            background: #8B5CF6;
+            color: white;
+            text-decoration: none;
+            padding: 17px;
+            border-radius: 10px;
+            font-size: 17px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        .start-button:hover {
+            background: #A78BFA;
+            transform: translateY(-2px);
+        }
+
+        footer {
+            border-top: 1px solid #39415E;
+            margin-top: 30px;
+            padding-top: 18px;
+            display: flex;
+            justify-content: space-between;
+            color: #9CA3AF;
+            font-size: 11px;
+            letter-spacing: 1px;
+        }
+
+        footer span:last-child {
+            color: #C4B5FD;
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 36px;
+            }
+
+            .main-image {
+                height: 190px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="top">
+        <span class="badge">TAJNA MISJA</span>
+        <span class="lock">🔒</span>
+    </div>
+
+    <h1>AKTA N42</h1>
+
+    <div class="subtitle">
+        DOSTĘP DO AKT: OGRANICZONY
+    </div>
+
+    <img
+        src="akta-n42.jpg"
+        alt="Tajemnicze akta N42"
+        class="main-image"
+    >
+
+    <h2>Witaj, Agencie.</h2>
+
+    <p class="description">
+        Przed Tobą tajemnicza misja.
+        Czeka na Ciebie seria zagadek,
+        których rozwiązanie pozwoli odkryć
+        sekret ukryty w aktach N42.
+    </p>
+
+    <div class="warning">
+        <div class="warning-title">
+            🛡️ POUFNE INFORMACJE
+        </div>
+
+        <p>
+            Tylko osoba upoważniona może przejść dalej.
+            Gotowa podjąć wyzwanie?
+        </p>
+    </div>
+
+    <a href="zagadka1.html" class="start-button">
+        ZACZYNAMY →
+    </a>
+
+    <footer>
+        <span>AKTA N42 · DOKUMENT TAJNY</span>
+        <span>ETAP X</span>
+    </footer>
+
+</div>
+
+</body>
+</html>
