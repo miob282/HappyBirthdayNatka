@@ -69,10 +69,19 @@
             max-width: 100%;
             height: auto;
             object-fit: contain;
-            object-position: center;
             border-radius: 12px;
-            margin: 0 auto 30px auto;
+            margin: 0 auto 30px;
             box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .image-error {
+            display: none;
+            padding: 20px;
+            margin-bottom: 30px;
+            background: #252D4B;
+            border: 1px solid #8B5CF6;
+            border-radius: 10px;
+            color: #C4B5FD;
         }
 
         h2 {
@@ -86,7 +95,7 @@
             font-size: 16px;
             line-height: 1.8;
             max-width: 650px;
-            margin: 0 auto 25px auto;
+            margin: 0 auto 25px;
         }
 
         .confidential {
@@ -197,10 +206,17 @@
         </p>
 
         <img
-            src="./akta-n42.png"
-            alt="Tajemnicze akta N42"
+            src="./Tajemnicza%20teczka%20AKTA%20N42.png"
+            alt="Tajemnicza teczka AKTA N42"
             class="main-image"
+            onerror="this.style.display='none'; document.getElementById('image-error').style.display='block';"
         >
+
+        <div class="image-error" id="image-error">
+            ⚠️ Nie udało się załadować obrazu.
+            <br>
+            Sprawdź nazwę pliku i upewnij się, że został przesłany na GitHub.
+        </div>
 
         <h2>Witaj, Agencie.</h2>
 
@@ -212,7 +228,6 @@
         </p>
 
         <section class="confidential">
-
             <h3>🛡️ POUFNE INFORMACJE</h3>
 
             <p>
@@ -220,7 +235,6 @@
                 upoważnionej. Wszystkie informacje zawarte w aktach
                 są ściśle tajne. Nie udostępniaj ich osobom trzecim.
             </p>
-
         </section>
 
         <p class="question">
@@ -229,10 +243,7 @@
             Gotowa podjąć wyzwanie?
         </p>
 
-        <button
-            class="start-button"
-            onclick="showMessage()"
-        >
+        <button class="start-button" onclick="showMessage()">
             ZACZYNAMY →
         </button>
 
@@ -251,9 +262,7 @@
 
     <script>
         function showMessage() {
-            const message = document.getElementById("message");
-
-            message.style.display = "block";
+            document.getElementById("message").style.display = "block";
         }
     </script>
 
