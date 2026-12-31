@@ -1,1 +1,259 @@
 
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AKTA N42 — Zagadka 2</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            padding: 30px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #151B32;
+            color: #F5F3FF;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 650px;
+            text-align: center;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 8px 16px;
+            border: 1px solid #8B5CF6;
+            border-radius: 20px;
+            color: #C4B5FD;
+            font-size: 12px;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: clamp(32px, 8vw, 48px);
+            letter-spacing: 4px;
+            margin: 0 0 10px;
+        }
+
+        .subtitle {
+            color: #A5B4FC;
+            letter-spacing: 2px;
+            font-size: 12px;
+            margin-bottom: 35px;
+        }
+
+        .card {
+            background: #252D4B;
+            border: 1px solid #414B70;
+            border-radius: 16px;
+            padding: 30px 24px;
+            margin-bottom: 25px;
+        }
+
+        .card h2 {
+            color: #C4B5FD;
+            font-size: 17px;
+            letter-spacing: 1px;
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+
+        .description {
+            color: #D1D5DB;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            background: #151B32;
+            border: 1px solid #8B5CF6;
+            border-radius: 8px;
+            color: white;
+            font-size: 16px;
+            text-align: center;
+            outline: none;
+            margin-bottom: 15px;
+        }
+
+        input:focus {
+            border-color: #C4B5FD;
+            box-shadow: 0 0 10px #8B5CF655;
+        }
+
+        button, .next-button {
+            display: inline-block;
+            width: 100%;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 8px;
+            background: #8B5CF6;
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover, .next-button:hover {
+            background: #A78BFA;
+            transform: translateY(-2px);
+        }
+
+        #result {
+            margin-top: 20px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            line-height: 1.6;
+        }
+
+        .success {
+            color: #86EFAC;
+        }
+
+        .hint {
+            color: #FCD34D;
+        }
+
+        .error {
+            color: #FCA5A5;
+        }
+
+        #next-stage {
+            display: none;
+            margin-top: 20px;
+        }
+
+        footer {
+            margin-top: 35px;
+            color: #7C85A5;
+            font-size: 11px;
+            letter-spacing: 1px;
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="container">
+
+        <div class="badge">TAJNA MISJA</div>
+
+        <h1>AKTA N42</h1>
+
+        <div class="subtitle">DOSTĘP DO AKT: OGRANICZONY</div>
+
+        <section class="card">
+            <h2>🔐 ZAGADKA NR 2</h2>
+
+            <p class="description">
+                Przed Tobą kolejna tajemnica. Rozwiąż zagadkę
+                i wpisz odpowiedź, aby odblokować następny etap misji.
+            </p>
+
+            <form id="answer-form">
+                <input
+                    type="text"
+                    id="answer"
+                    placeholder="WPISZ ODPOWIEDŹ..."
+                    autocomplete="off"
+                    required
+                >
+
+                <button type="submit">
+                    SPRAWDŹ ODPOWIEDŹ
+                </button>
+            </form>
+
+            <div id="result" aria-live="polite"></div>
+
+            <div id="next-stage">
+                <a href="./zagadka3.html" class="next-button">
+                    DALEJ →
+                </a>
+            </div>
+        </section>
+
+        <footer>
+            <span>AKTA N42 · DOKUMENT TAJNY</span>
+            <span>ETAP 4</span>
+        </footer>
+
+    </main>
+
+    <script>
+        const form = document.getElementById("answer-form");
+        const answerInput = document.getElementById("answer");
+        const result = document.getElementById("result");
+        const nextStage = document.getElementById("next-stage");
+        const submitButton = form.querySelector("button");
+
+        form.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const answer = answerInput.value
+                .trim()
+                .toLocaleLowerCase("pl-PL")
+                .replace(/\s+/g, " ");
+
+            // Akceptowane warianty poprawnej odpowiedzi
+            const correctAnswers = [
+                "you and i",
+                "you & i"
+            ];
+
+            // Specjalna podpowiedź
+            const hintAnswer = "melodia fga cdefedc ea";
+
+            if (correctAnswers.includes(answer)) {
+
+                result.textContent =
+                    "BRAWO! KOLEJNY ETAP ZOSTAŁ ODBLOKOWANY.";
+
+                result.className = "success";
+
+                nextStage.style.display = "block";
+                answerInput.disabled = true;
+                submitButton.disabled = true;
+
+            } else if (answer === hintAnswer) {
+
+                result.textContent =
+                    "JESTEŚ NA DOBRYM TROPIE ALE TO JESZCZE NIE KONIEC!";
+
+                result.className = "hint";
+
+                nextStage.style.display = "none";
+
+            } else {
+
+                result.textContent =
+                    "✕ NIEPOPRAWNA ODPOWIEDŹ. SPRÓBUJ PONOWNIE.";
+
+                result.className = "error";
+
+                nextStage.style.display = "none";
+            }
+        });
+    </script>
+
+</body>
+</html>
